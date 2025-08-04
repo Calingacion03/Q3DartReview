@@ -1,0 +1,35 @@
+void main() {
+  /// Initial temperature values
+  double celsius = 25.0;
+  double fahrenheit = 100.0;
+
+  print("=== Temperature Converter ===");
+
+  /// Convert Celsius to Fahrenheit and display result
+  print('${celsius}°C = ${toFahrenheit(celsius).toStringAsFixed(1)}°F');
+
+  /// Convert Fahrenheit to Celsius and display result
+  print('${fahrenheit}°F = ${toCelsius(fahrenheit).toStringAsFixed(1)}°C');
+
+  /// Show weather description based on temperature
+  describeWeather(celsius);
+  describeWeather(toCelsius(fahrenheit));
+}
+
+/// Converts Celsius to Fahrenheit
+double toFahrenheit(double c) => (c * 9 / 5) + 32;
+
+/// Converts Fahrenheit to Celsius
+double toCelsius(double f) => (f - 32) * 5 / 9;
+
+/// Describes the weather based on Celsius temperature
+void describeWeather(double c) {
+  /// Determine weather condition and suggested activity
+  String desc = (c <= 25) ? 'Warm and pleasant' : 'Extremely hot';
+  String suggestion = (c <= 25)
+      ? 'Great weather for outdoor activities!'
+      : 'Avoid outdoor activities during peak hours';
+
+  /// Print the description and suggestion
+  print('${c.toStringAsFixed(1)}°C: $desc - $suggestion');
+}
